@@ -55,7 +55,7 @@
 
   /* ---------- Typing effect in the hero ---------- */
   var typedEl = document.getElementById("typedWord");
-  var WORDS = ["cloud computing", "web development", "server monitoring", "new technologies"];
+  var WORDS = ["dunia aviasi", "kecepatan & motorsport", "musik yang santai", "pantai & musim panas", "mimpiku sendiri"];
   if (typedEl) {
     if (reduceMotion) {
       typedEl.textContent = WORDS[0];
@@ -70,10 +70,10 @@
           typedEl.textContent = word.slice(0, charIndex);
           if (charIndex === word.length) {
             deleting = true;
-            window.setTimeout(tick, 1700);
+            window.setTimeout(tick, 2400);
             return;
           }
-          window.setTimeout(tick, 65);
+          window.setTimeout(tick, 95);
         } else {
           charIndex--;
           typedEl.textContent = word.slice(0, charIndex);
@@ -83,7 +83,7 @@
             window.setTimeout(tick, 350);
             return;
           }
-          window.setTimeout(tick, 32);
+          window.setTimeout(tick, 50);
         }
       })();
     }
@@ -134,26 +134,6 @@
       });
       el.querySelectorAll("[data-count]").forEach(animateCounter);
     }
-  });
-
-  /* ---------- Project filter ---------- */
-  var filterBtns = document.querySelectorAll(".filter-btn");
-  var projectCards = document.querySelectorAll(".project-card");
-  var projectsEmpty = document.getElementById("projectsEmpty");
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      filterBtns.forEach(function (b) { b.classList.remove("is-active"); });
-      btn.classList.add("is-active");
-      var filter = btn.getAttribute("data-filter");
-      var visibleCount = 0;
-      projectCards.forEach(function (card) {
-        var categories = (card.getAttribute("data-category") || "").split(/\s+/);
-        var show = filter === "all" || categories.indexOf(filter) !== -1;
-        card.classList.toggle("is-hidden", !show);
-        if (show) visibleCount++;
-      });
-      if (projectsEmpty) projectsEmpty.hidden = visibleCount !== 0;
-    });
   });
 
   /* ---------- Photo lightbox ---------- */
@@ -245,21 +225,21 @@
       setInvalid(nameField, name.length === 0);
       setInvalid(emailField, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
       setInvalid(messageField, message.length === 0);
-      if (name.length === 0) errors.push("please add your name");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("please add a valid email");
-      if (message.length === 0) errors.push("please write a message");
+      if (name.length === 0) errors.push("tambahkan dulu namamu");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("tambahkan email yang valid");
+      if (message.length === 0) errors.push("tulis pesannya dulu");
 
       if (errors.length > 0) {
         if (formError) {
-          formError.textContent = "Almost there — " + errors.join(", ") + ".";
+          formError.textContent = "Sebentar — " + errors.join(", ") + ".";
           formError.hidden = false;
         }
-        showToast("Please fill in the highlighted fields.");
+        showToast("Lengkapi dulu kolom yang ditandai, ya.");
         return;
       }
       if (formError) formError.hidden = true;
 
-      var mailSubject = subject || "Hello from your website!";
+      var mailSubject = subject || "Halo dari websitemu!";
       var bodyLines = [
         message,
         "",
@@ -270,7 +250,7 @@
         "&body=" + encodeURIComponent(bodyLines.join("\n"));
 
       window.location.href = mailto;
-      showToast("Opening your email app — just press send. Thanks, " + name + "!");
+      showToast("Membuka aplikasi email kamu — tinggal tekan kirim. Makasih, " + name + "!");
       form.reset();
       if (charCount) charCount.textContent = "0";
     });
@@ -287,7 +267,7 @@
     link.addEventListener("click", function (event) {
       if (link.getAttribute("href") === "#") {
         event.preventDefault();
-        showToast("This social link is a placeholder — the site owner will add the real profile soon.");
+        showToast("Link sosial media ini masih placeholder — pemilik situs akan memasang profil aslinya segera.");
       }
     });
   });

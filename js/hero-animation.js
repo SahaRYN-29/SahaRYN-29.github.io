@@ -1,7 +1,7 @@
 /*
  * Interactive landing animation for Daffa Alfarizy's personal website.
  * - Mouse/touch parallax on floating hero shapes
- * - Click/tap confetti burst on a canvas overlay
+ * - Click/tap soft bubble burst on a canvas overlay
  * Pure vanilla JS, no dependencies, no network calls.
  * Honours prefers-reduced-motion.
  */
@@ -54,11 +54,11 @@
     });
   }
 
-  /* ---------- Confetti burst on click / tap ---------- */
+  /* ---------- Bubble burst on click / tap ---------- */
   var canvas = document.getElementById("burstCanvas");
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
-  var COLORS = ["#7c3aed", "#ff4d8d", "#ff8a3d", "#14c8b4", "#ffd23f", "#3d9bff"];
+  var COLORS = ["#0284c7", "#38bdf8", "#22d3ee", "#7dd3fc", "#0369a1", "#e0f2fe"];
   var particles = [];
   var rafId = null;
 
@@ -72,22 +72,23 @@
   window.addEventListener("resize", resizeCanvas);
 
   function burst(x, y) {
-    var count = reduceMotion ? 0 : 46;
+    var count = reduceMotion ? 0 : 26;
     for (var i = 0; i < count; i++) {
-      var angle = Math.random() * Math.PI * 2;
-      var speed = 2 + Math.random() * 6.5;
+      /* Bubbles drift gently upward, like air in water. */
+      var angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.7;
+      var speed = 0.8 + Math.random() * 2.6;
       particles.push({
         x: x,
         y: y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 2.2,
+        vy: Math.sin(angle) * speed,
         size: 4 + Math.random() * 7,
         color: COLORS[Math.floor(Math.random() * COLORS.length)],
         rotation: Math.random() * Math.PI,
         spin: (Math.random() - 0.5) * 0.3,
         life: 1,
-        decay: 0.012 + Math.random() * 0.014,
-        circle: Math.random() > 0.55
+        decay: 0.007 + Math.random() * 0.009,
+        circle: true
       });
     }
     if (!rafId) burstLoop();
@@ -98,8 +99,8 @@
     var alive = [];
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-      p.vy += 0.16;                       /* gentle gravity */
-      p.vx *= 0.985;
+      p.vy -= 0.02;                       /* buoyancy: float upward */
+      p.vx *= 0.99;
       p.x += p.vx;
       p.y += p.vy;
       p.rotation += p.spin;

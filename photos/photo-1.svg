@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder photo one">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder foto satu">
   <defs>
     <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff8a3d"/>
+      <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0284c7"/>
     </linearGradient>
   </defs>
   <rect width="800" height="600" fill="url(#g1)"/>
-  <circle cx="650" cy="110" r="95" fill="#ffd23f" opacity="0.85"/>
-  <circle cx="130" cy="480" r="70" fill="#7c3aed" opacity="0.55"/>
-  <path d="M0 470 Q200 380 400 460 T800 430 V600 H0 Z" fill="#241b3a" opacity="0.22"/>
-  <text x="400" y="285" font-family="Arial, sans-serif" font-size="52" font-weight="900" fill="#ffffff" text-anchor="middle">YOUR PHOTO HERE</text>
-  <text x="400" y="340" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" text-anchor="middle" opacity="0.9">Photo 1 — replace me!</text>
+  <circle cx="650" cy="110" r="90" fill="#ffffff" opacity="0.35"/>
+  <circle cx="120" cy="170" r="38" fill="#e0f2fe" opacity="0.6"/>
+  <circle cx="200" cy="110" r="22" fill="#e0f2fe" opacity="0.5"/>
+  <path d="M0 440 Q200 380 400 440 T800 420 V600 H0 Z" fill="#0369a1" opacity="0.45"/>
+  <path d="M0 500 Q250 450 500 500 T800 490 V600 H0 Z" fill="#075985" opacity="0.6"/>
+  <text x="400" y="285" font-family="Arial, sans-serif" font-size="54" font-weight="900" fill="#ffffff" text-anchor="middle">FOTO MENYUSUL</text>
+  <text x="400" y="340" font-family="Arial, sans-serif" font-size="26" fill="#e0f2fe" text-anchor="middle">Foto 1 — datang di prompt berikutnya</text>
 </svg>
