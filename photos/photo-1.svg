@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder photo one">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff8a3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g1)"/>
+  <circle cx="650" cy="110" r="95" fill="#ffd23f" opacity="0.85"/>
+  <circle cx="130" cy="480" r="70" fill="#7c3aed" opacity="0.55"/>
+  <path d="M0 470 Q200 380 400 460 T800 430 V600 H0 Z" fill="#241b3a" opacity="0.22"/>
+  <text x="400" y="285" font-family="Arial, sans-serif" font-size="52" font-weight="900" fill="#ffffff" text-anchor="middle">YOUR PHOTO HERE</text>
+  <text x="400" y="340" font-family="Arial, sans-serif" font-size="26" fill="#ffffff" text-anchor="middle" opacity="0.9">Photo 1 — replace me!</text>
+</svg>

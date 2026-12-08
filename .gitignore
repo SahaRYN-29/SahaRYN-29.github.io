@@ -1,0 +1,19 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependencies / build output (site is static — normally unused)
+node_modules/
+dist/
+build/
+
+# Secrets — never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key

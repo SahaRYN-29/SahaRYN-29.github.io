@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Daffa Alfarizy — cloud computing student, technology enthusiast, and builder of playful web experiences.">
+  <meta name="theme-color" content="#7c3aed">
+  <!-- Security: strict Content Security Policy. Only same-origin CSS/JS/images may load.
+       There are deliberately NO inline scripts/styles and NO third-party CDNs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light">
+  <title>Daffa Alfarizy — Personal Website</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="#home" aria-label="Daffa Alfarizy — home">
+        <span class="logo-badge" aria-hidden="true">D</span>
+        <span class="logo-text">Daffa<em>.</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#gallery">Photos</a></li>
+        <li><a class="nav-cta" href="#contact">Say hello</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO / INTERACTIVE LANDING =====================
+         Interactive landing animation:
+         • Animated gradient blobs + floating shapes (CSS)
+         • Mouse / touch parallax on the shape layers (JS)
+         • Click or tap anywhere in the hero -> confetti burst (canvas, JS)
+         • Rotating typed words (JS)
+         Respects prefers-reduced-motion for accessibility. -->
+    <section class="hero" id="home">
+      <canvas id="burstCanvas" class="burst-canvas" aria-hidden="true"></canvas>
+      <div class="hero-shape shape-sun" data-depth="18" aria-hidden="true"></div>
+      <div class="hero-shape shape-ring" data-depth="30" aria-hidden="true"></div>
+      <div class="hero-shape shape-plus" data-depth="12" aria-hidden="true">+</div>
+      <div class="hero-shape shape-dot dot-1" data-depth="40" aria-hidden="true"></div>
+      <div class="hero-shape shape-dot dot-2" data-depth="24" aria-hidden="true"></div>
+      <div class="hero-shape shape-triangle" data-depth="28" aria-hidden="true"></div>
+      <div class="hero-shape shape-wave" data-depth="10" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <p class="hero-badge reveal">★ Welcome to my corner of the internet ★</p>
+        <h1 class="hero-title">
+          Hi, I’m <span class="highlight">Daffa Alfarizy</span><br>
+          I explore <span class="typed-wrap"><span id="typedWord" class="typed">cloud computing</span><span class="caret" aria-hidden="true">|</span></span>
+        </h1>
+        <p class="hero-subtitle reveal">
+          A student who loves learning how technology works — from clouds and servers
+          to the playful websites people visit every day.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="#projects">See my projects</a>
+          <a class="btn btn-secondary" href="#about">About me</a>
+        </div>
+        <p class="hero-hint reveal" aria-hidden="true">Psst — try clicking anywhere in this banner ✦</p>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="Scroll down to About section">
+        <span class="scroll-cue-dot"></span>
+      </a>
+    </section>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About <span class="highlight">me</span></h2>
+        <p class="section-lead reveal">The short version, and the fun version.</p>
+
+        <div class="about-grid">
+          <article class="card about-card tilt reveal">
+            <div class="avatar" aria-hidden="true">DA</div>
+            <h3>Daffa Alfarizy</h3>
+            <p class="card-tag">Cloud Computing Student</p>
+            <!-- EDIT ME: replace this paragraph with your own bio -->
+            <p>
+              I’m Daffa — a technology enthusiast currently learning about cloud computing,
+              how servers and monitoring tools keep systems healthy, and how websites are built.
+              I enjoy turning new ideas into things people can actually click, explore, and enjoy.
+            </p>
+            <p>
+              When I’m not studying tech, I’m probably looking for the next interesting thing to learn.
+            </p>
+            <ul class="chip-list" aria-label="Interests">
+              <li class="chip chip-pink">☁️ Cloud</li>
+              <li class="chip chip-teal">🖥️ Servers</li>
+              <li class="chip chip-orange">🌐 Web</li>
+              <li class="chip chip-purple">🔍 Monitoring</li>
+            </ul>
+          </article>
+
+          <div class="stats reveal" role="list" aria-label="Fun facts">
+            <div class="stat stat-pink" role="listitem">
+              <span class="stat-number" data-count="100">0</span><span class="stat-suffix">%</span>
+              <span class="stat-label">Curiosity</span>
+            </div>
+            <div class="stat stat-teal" role="listitem">
+              <span class="stat-number" data-count="24">0</span><span class="stat-suffix">/7</span>
+              <span class="stat-label">Learning attitude</span>
+            </div>
+            <div class="stat stat-orange" role="listitem">
+              <span class="stat-number" data-count="3">0</span><span class="stat-suffix">+</span>
+              <span class="stat-label">Fields explored</span>
+            </div>
+            <div class="stat stat-purple" role="listitem">
+              <span class="stat-number" data-count="1">0</span><span class="stat-suffix">∞</span>
+              <span class="stat-label">Ideas to build</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">My <span class="highlight">skills</span></h2>
+        <p class="section-lead reveal">Things I’m learning and practising. Bars animate when you scroll them into view.</p>
+
+        <div class="skills-grid">
+          <!-- EDIT ME: adjust labels and data-level percentages to match you -->
+          <div class="skill reveal">
+            <div class="skill-head"><span>☁️ Cloud Computing</span><span class="skill-value">80%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-pink" data-level="80"></div></div>
+            <p class="skill-note">Cloud concepts, services, and how modern apps run online.</p>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>🌐 Web Development</span><span class="skill-value">75%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-teal" data-level="75"></div></div>
+            <p class="skill-note">HTML, CSS, and JavaScript — including this very website.</p>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>🖥️ Linux &amp; Monitoring</span><span class="skill-value">70%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-orange" data-level="70"></div></div>
+            <p class="skill-note">Server basics and tools like Nagios that watch over systems.</p>
+          </div>
+          <div class="skill reveal">
+            <div class="skill-head"><span>🧩 Problem Solving</span><span class="skill-value">85%</span></div>
+            <div class="skill-bar"><div class="skill-fill fill-purple" data-level="85"></div></div>
+            <p class="skill-note">Breaking tricky problems into small, solvable steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title reveal">Things I’ve <span class="highlight">built &amp; explored</span></h2>
+        <p class="section-lead reveal">Filter by topic — go on, press the buttons.</p>
+
+        <div class="filter-row reveal" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="cloud">☁️ Cloud</button>
+          <button type="button" class="filter-btn" data-filter="web">🌐 Web</button>
+          <button type="button" class="filter-btn" data-filter="lab">🧪 Labs</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- EDIT ME: add / remove projects and set data-category to cloud | web | lab -->
+          <article class="project-card reveal" data-category="web">
+            <div class="project-art art-web" aria-hidden="true">🌐</div>
+            <h3>My Personal Website</h3>
+            <p>An animated, interactive personal site — built with HTML, CSS, and JavaScript, and hosted free on GitHub Pages.</p>
+            <ul class="tag-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="cloud">
+            <div class="project-art art-cloud" aria-hidden="true">☁️</div>
+            <h3>Cloud Computing Journey</h3>
+            <p>Learning how cloud platforms work — from virtual machines and storage to deploying apps for the world to reach.</p>
+            <ul class="tag-list"><li>Cloud Basics</li><li>Virtualization</li><li>Deployment</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="lab">
+            <div class="project-art art-lab" aria-hidden="true">🧪</div>
+            <h3>Monitoring Lab — Nagios</h3>
+            <p>Hands-on lab work with Nagios to monitor servers, spot problems early, and understand how sysadmins stay ahead.</p>
+            <ul class="tag-list"><li>Nagios</li><li>Linux</li><li>Monitoring</li></ul>
+          </article>
+
+          <article class="project-card reveal" data-category="cloud lab">
+            <div class="project-art art-explore" aria-hidden="true">🚀</div>
+            <h3>Next Project — Coming Soon</h3>
+            <p>A reserved spot for whatever I build next. Watch this space!</p>
+            <ul class="tag-list"><li>Stay tuned</li></ul>
+          </article>
+        </div>
+        <p class="empty-note" id="projectsEmpty" hidden>No projects in this category yet — check back soon!</p>
+      </div>
+    </section>
+
+    <!-- ===================== GALLERY / PHOTOS ===================== -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <h2 class="section-title reveal">Photo <span class="highlight">gallery</span></h2>
+        <p class="section-lead reveal">Click any photo to view it larger. These are placeholders — send me your real photos and I’ll swap them in!</p>
+
+        <div class="gallery-grid">
+          <!-- EDIT ME: after adding real photos to the photos/ folder, update src + alt + caption -->
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-btn" data-full="photos/photo-1.svg" data-caption="Placeholder 1 — replace with your photo">
+              <img src="photos/photo-1.svg" alt="Placeholder photo one — colourful abstract placeholder awaiting a real photo" loading="lazy" width="800" height="600">
+            </button>
+            <figcaption>Replace with your photo 📸</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-btn" data-full="photos/photo-2.svg" data-caption="Placeholder 2 — replace with your photo">
+              <img src="photos/photo-2.svg" alt="Placeholder photo two — colourful abstract placeholder awaiting a real photo" loading="lazy" width="800" height="600">
+            </button>
+            <figcaption>Replace with your photo 📸</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-btn" data-full="photos/photo-3.svg" data-caption="Placeholder 3 — replace with your photo">
+              <img src="photos/photo-3.svg" alt="Placeholder photo three — colourful abstract placeholder awaiting a real photo" loading="lazy" width="800" height="600">
+            </button>
+            <figcaption>Replace with your photo 📸</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <button type="button" class="gallery-btn" data-full="photos/photo-4.svg" data-caption="Placeholder 4 — replace with your photo">
+              <img src="photos/photo-4.svg" alt="Placeholder photo four — colourful abstract placeholder awaiting a real photo" loading="lazy" width="800" height="600">
+            </button>
+            <figcaption>Replace with your photo 📸</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact">
+      <div class="container narrow">
+        <h2 class="section-title reveal">Say <span class="highlight">hello</span> 👋</h2>
+        <p class="section-lead reveal">Fill this in and press send — it opens your email app with the message ready to go. No data is stored on any server (that’s the secure, static way).</p>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fieldName">Your name *</label>
+              <input id="fieldName" name="name" type="text" autocomplete="name" maxlength="80" required placeholder="e.g. Alex">
+            </div>
+            <!-- EDIT ME: set the data-email value below to your real contact email, then visitors' messages go there -->
+            <div class="form-field">
+              <label for="fieldEmail">Your email *</label>
+              <input id="fieldEmail" name="email" type="email" autocomplete="email" maxlength="120" required placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="fieldSubject">Subject</label>
+            <input id="fieldSubject" name="subject" type="text" maxlength="120" placeholder="Just saying hi">
+          </div>
+          <div class="form-field">
+            <label for="fieldMessage">Message *</label>
+            <textarea id="fieldMessage" name="message" rows="5" maxlength="2000" required placeholder="Write something friendly…"></textarea>
+            <p class="char-count"><span id="charCount">0</span> / 2000</p>
+          </div>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">Send message ✉️</button>
+          <p class="form-note" id="formNote">Tip: add your email in <code>js/main.js</code> (<code>CONTACT_EMAIL</code>) so messages arrive in your inbox.</p>
+        </form>
+
+        <div class="social-row reveal">
+          <!-- EDIT ME: replace href="#" values with your real profile links -->
+          <a class="social-btn" href="https://github.com/SahaRYN-29" data-social="github" rel="noopener noreferrer">GitHub</a>
+          <a class="social-btn" href="#" data-social="instagram" rel="noopener noreferrer">Instagram</a>
+          <a class="social-btn" href="#" data-social="linkedin" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Daffa Alfarizy — made with ♥ and JavaScript.</p>
+      <p class="footer-links">
+        <a href="#home">Back to top ↑</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== LIGHTBOX ===================== -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="lightbox-backdrop" data-close></div>
+    <figure class="lightbox-box">
+      <img id="lightboxImg" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+      <button type="button" class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+      <button type="button" class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+      <button type="button" class="lightbox-btn lightbox-close" data-close aria-label="Close photo viewer">✕</button>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/hero-animation.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
